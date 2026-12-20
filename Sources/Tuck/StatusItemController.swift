@@ -6,19 +6,34 @@ import AppKit
 final class StatusItemController: NSObject {
     private unowned let app: AppController
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private var visibility: NSKeyValueObservation?
 
     init(app: AppController) {
         self.app = app
         super.init()
+        // The name lets macOS remember where the icon sits and whether it is shown; removalAllowed
+        // lets the user ⌘-drag it out of the menu bar.
+        item.autosaveName = "Tuck"
+        item.behavior = .removalAllowed
         if let button = item.button {
-            button.image = NSImage(systemSymbolName: "list.clipboard", accessibilityDescription: "Tuck")
-            button.image?.isTemplate = true
+            button.image = MenuBarIcon.image
             button.target = self
             button.action = #selector(clicked)
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
             button.toolTip = "Tuck"
         }
+        visibility = item.observe(\.isVisible, options: [.initial, .new]) { [weak app] item, _ in
+            let visible = item.isVisible
+            DispatchQueue.main.async { MainActor.assumeIsolated { app?.status.menuBarIconVisible = visible } }
+        }
         refresh()
+    }
+
+    /// Shows or hides the icon. With it hidden the shortcut still opens the history, and opening
+    /// Tuck again brings up its settings.
+    var isVisible: Bool {
+        get { item.isVisible }
+        set { item.isVisible = newValue }
     }
 
     func refresh() {

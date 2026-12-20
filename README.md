@@ -56,7 +56,7 @@ open.
 | **Pictures** | The uncompressed TIFFs Preview, Safari and Photos put on the clipboard (20 MB and more for a Retina screenshot) are stored as lossless PNG, usually a small fraction of the size |
 | **Privacy** | Copies that password managers mark as concealed or transient are never read. Ignore whole apps (1Password, Bitwarden, KeePassXC, Keychain Access and Passwords are ignored from the start). Pause, or skip just the next copy. The panel stays out of screenshots, recordings and screen sharing |
 | **Storage** | The history is encrypted with AES-256-GCM, with the key in your keychain, or kept in memory only. Clear it on quit, clear it from the menu, or erase everything and replace the key |
-| **Menu bar** | Click the icon for the history, right-click for the menu, ⌥-click to pause |
+| **Menu bar** | Click the icon for the history, right-click for the menu, ⌥-click to pause. Hide the icon in Settings (or ⌘-drag it away) and ⇧⌘C keeps working |
 
 ### Shortcuts
 

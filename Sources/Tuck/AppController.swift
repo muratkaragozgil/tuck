@@ -18,6 +18,8 @@ final class AppStatus: ObservableObject {
     @Published var itemCount = 0
     /// Why the last copy was not kept, when it was too big: shown in the panel until the next copy is kept.
     @Published var skippedNotice: String?
+    /// Whether the menu bar icon is shown (the user can also ⌘-drag it away).
+    @Published var menuBarIconVisible = true
 }
 
 /// What the panel needs from the app (an interface, so the panel can also be drawn from sample data).
@@ -292,6 +294,10 @@ final class AppController: PanelHost {
     func openSettings() {
         panel?.hide()
         settingsWindow.show(app: self)
+    }
+
+    func setMenuBarIconVisible(_ visible: Bool) {
+        statusItem?.isVisible = visible
     }
 
     // MARK: - Commands

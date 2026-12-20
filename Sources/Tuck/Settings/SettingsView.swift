@@ -109,6 +109,10 @@ struct GeneralPane: View {
                 if let loginNote {
                     Text(loginNote).font(.caption).foregroundStyle(.secondary)
                 }
+                Toggle("Show Tuck in the menu bar", isOn: Binding(get: { status.menuBarIconVisible }, set: { app.setMenuBarIconVisible($0) }))
+            } footer: {
+                Text("With the icon hidden, \(settings.hotKey.display) still opens the history. To come back here, open Tuck again from Spotlight, Raycast or the Applications folder. You can also ⌘-drag the icon out of the menu bar.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

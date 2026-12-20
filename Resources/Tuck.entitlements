@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+		The App Sandbox, and nothing else. In particular there is no
+		com.apple.security.network.client or .network.server: the kernel refuses
+		every network connection Tuck could try to open. No file access outside its
+		own container, no camera, microphone, contacts, location or Apple Events.
+		scripts/audit.sh fails the build if the signed app carries anything more.
+	-->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+</dict>
+</plist>

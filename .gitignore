@@ -1,0 +1,12 @@
+# Build output
+.build/
+.swiftpm/
+build/
+dist/
+*.dmg
+
+# This Mac's signing certificate (see Config/Signing.local.example)
+Config/Signing.local
+
+# macOS
+.DS_Store

@@ -1,0 +1,6 @@
+# Copy this file to Config/Signing.local (git ignores it) and name your signing certificate.
+# `security find-identity -v -p codesigning` lists the ones on this Mac; its SHA-1 works too.
+#
+# Signed by your own certificate, macOS keeps Tuck's Accessibility permission and keychain access
+# across rebuilds. Without this file Tuck is signed ad hoc, and macOS asks again after each build.
+TUCK_SIGN_IDENTITY="Apple Development: Your Name (XXXXXXXXXX)"
